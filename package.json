@@ -1,0 +1,107 @@
+{
+  "name": "electron-todo-main",
+  "version": "0.1.0",
+  "private": true,
+  "main": "public/electron.js",
+  "description": "A simple todo Electron app",
+  "dependencies": {
+    "@emotion/react": "^11.14.0",
+    "@emotion/styled": "^11.14.1",
+    "@mui/icons-material": "^7.3.1",
+    "@mui/material": "^7.3.1",
+    "@testing-library/dom": "^10.4.1",
+    "@testing-library/jest-dom": "^6.6.4",
+    "@testing-library/react": "^16.3.0",
+    "@testing-library/user-event": "^13.5.0",
+    "bcryptjs": "^3.0.2",
+    "bluebird": "^3.7.2",
+    "electron-is-dev": "^3.0.1",
+    "jsonwebtoken": "^9.0.2",
+    "react": "^19.1.1",
+    "react-dom": "^19.1.1",
+    "react-router-dom": "^7.7.1",
+    "react-scripts": "5.0.1",
+    "sequelize": "^6.32.1",
+    "sqlite3": "^5.1.7",
+    "web-vitals": "^2.1.4"
+  },
+  "scripts": {
+    "start": "react-scripts start",
+    "build": "react-scripts build",
+    "test": "react-scripts test",
+    "eject": "react-scripts eject",
+    "postinstall": "electron-builder install-app-deps",
+    "electron:win": "npm run build && electron-builder --win --x64",
+    "electron:mac": "npm run build && electron-builder --mac",
+    "electron:linux": "npm run build && electron-builder --linux",
+    "electron:all": "npm run build && electron-builder --win --mac --linux",
+    "electron-start": "electron ."
+  },
+  "eslintConfig": {
+    "extends": [
+      "react-app",
+      "react-app/jest"
+    ]
+  },
+  "browserslist": {
+    "production": [
+      ">0.2%",
+      "not dead",
+      "not op_mini all"
+    ],
+    "development": [
+      "last 1 chrome version",
+      "last 1 firefox version",
+      "last 1 safari version"
+    ]
+  },
+  "devDependencies": {
+    "concurrently": "^9.2.0",
+    "electron": "^37.2.6",
+    "electron-builder": "^26.0.12",
+    "wait-on": "^8.0.4"
+  },
+  "author": {
+    "name": "Kuldeep Kumar",
+    "email": "kuldeep@insonix.com",
+    "url": ""
+  },
+  "build": {
+    "appId": "com.kuldeep.todolist-app",
+    "productName": "TodoList App",
+    "copyright": "Copyright © 2020 Kuldeep Kumar",
+    "files": [
+      "build/**/*",
+      "node_modules/**/*",
+      "src/SERVER/**/*"
+    ],
+    "directories": {
+      "buildResources": "assets"
+    },
+    "extraMetadata": {
+      "main": "build/electron.js"
+    },
+    "win": {
+      "target": [
+        {
+          "target": "nsis",
+          "arch": [
+            "x64"
+          ]
+        }
+      ]
+    },
+    "mac": {
+      "category": "public.app-category.utilities"
+    },
+    "linux": {
+      "target": [
+        "AppImage",
+        "deb"
+      ],
+      "category": "Utility"
+    },
+    "npmRebuild": true,
+    "asar": false
+  }
+}
